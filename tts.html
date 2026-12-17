@@ -90,7 +90,7 @@
   .editor-head{border-bottom:1px solid var(--line)}
   .player-foot{border-top:1px solid var(--line)}
   textarea{width:100%;height:330px;display:block;border:0;outline:0;resize:vertical;background:#0d0d0f;color:var(--ink);padding:16px;font-family:var(--sans);font-size:.95rem;line-height:1.9}
-  .samples{display:flex;gap:6px;padding:10px 14px;border-top:1px solid var(--line)}
+  .samples{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--line)}
   .samples button{background:none;border:1px solid var(--line);color:var(--dim);font-size:.58rem;padding:3px 9px;cursor:pointer}
   .samples button:hover{color:var(--accent);border-color:var(--accent)}
 
@@ -104,6 +104,15 @@
   .buttons button:hover{color:var(--ink);border-color:var(--dim)}
   .buttons button.primary{background:var(--accent);border-color:var(--accent);color:#0a0a0b}
   .buttons button.primary:hover{background:#ef7d47;border-color:#ef7d47;color:#0a0a0b}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 6px;align-items:center}
+  .presets span{font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;color:var(--faint)}
+  .presets button{background:none;border:1px solid var(--line);color:var(--dim);font-size:.62rem;padding:4px 9px;cursor:pointer}
+  .presets button:hover,.presets button.on{color:var(--accent);border-color:var(--accent)}
+  .lab{margin:24px 0 0;border-top:1px solid var(--line)}
+  .lab-row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .lab-text{color:var(--ink);font-size:1rem}
+  .say{background:none;border:1px solid rgba(226,112,58,.4);color:var(--accent);font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;padding:6px 12px;cursor:pointer;white-space:nowrap}
+  .say:hover,.say.on{background:var(--accent);border-color:var(--accent);color:#0a0a0b}
   .script{height:250px;overflow:auto;padding:14px 16px;border-top:1px solid var(--line);font-size:.94rem;line-height:2;color:#b9b7b1}
   .script span{padding:1px 2px;border-radius:2px;transition:background .18s,color .18s}
   .script span.on{background:var(--accent);color:#0a0a0b}
@@ -241,6 +250,7 @@
         <button data-sample="prose">散文</button>
         <button data-sample="news">新闻</button>
         <button data-sample="notice">通知</button>
+        <button data-sample="tongue">绕口令</button>
         <button data-sample="clear">清空</button>
       </div>
     </div>
@@ -249,6 +259,14 @@
         <label>音色 <select id="voice"><option>正在读取系统语音…</option></select></label>
         <label>语速 <span style="display:flex;align-items:center;gap:8px"><input type="range" id="rate" min="0.5" max="2" step="0.1" value="1"><span class="val" id="rateVal">1.0×</span></span></label>
         <label>音调 <span style="display:flex;align-items:center;gap:8px"><input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1"><span class="val" id="pitchVal">1.0</span></span></label>
+      </div>
+      <div class="presets">
+        <span>读法</span>
+        <button data-preset="news">新闻</button>
+        <button data-preset="story">故事</button>
+        <button data-preset="robot">机器人</button>
+        <button data-preset="slow">慢速</button>
+        <button data-preset="question">疑问</button>
       </div>
       <div class="buttons">
         <button id="play" class="primary">朗读</button>
@@ -263,7 +281,37 @@
   <p class="hint">这个工具用的是浏览器自带的 SpeechSynthesis，不联网也能读。音色列表来自你的系统；Chrome / Edge 对中文支持最好。长文本会按句切分，避免一次读太长。</p>
   <div class="diag" id="diag">正在检测浏览器语音…</div>
 
-  <section class="band"><span class="no">04</span><h2>两个问题 / 电子喉与声音克隆</h2></section>
+  <section class="band" id="lab"><span class="no">04</span><h2>实验 / 换一个标点，换一个意思</h2></section>
+  <p class="prose" style="margin-top:22px">下面几组字完全一样，只是标点不同。点“读这句”，听听停顿和语气怎么变。中文用上面选好的音色、语速和音调；英文会自动找英文语音。</p>
+  <div class="lab">
+    <div class="lab-row">
+      <div class="lab-text">下雨天留客，天留我不留。</div>
+      <button class="say" data-say="下雨天留客，天留我不留。">读这句</button>
+    </div>
+    <div class="lab-row">
+      <div class="lab-text">下雨天，留客天，留我不留？</div>
+      <button class="say" data-say="下雨天，留客天，留我不留？">读这句</button>
+    </div>
+    <div class="lab-row">
+      <div class="lab-text">下雨天留客天，留我不留？</div>
+      <button class="say" data-say="下雨天留客天，留我不留？">读这句</button>
+    </div>
+    <div class="lab-row">
+      <div class="lab-text">下雨天，留客，天留我不留。</div>
+      <button class="say" data-say="下雨天，留客，天留我不留。">读这句</button>
+    </div>
+    <div class="lab-row">
+      <div class="lab-text">Let's eat, Grandma!</div>
+      <button class="say" data-say="Let's eat, Grandma!">读这句</button>
+    </div>
+    <div class="lab-row">
+      <div class="lab-text">Let's eat Grandma!</div>
+      <button class="say" data-say="Let's eat Grandma!">读这句</button>
+    </div>
+  </div>
+  <p class="hint">标点不只是“断句”：句号、问号会让浏览器改变停顿和语调；问句的语调还取决于系统语音。</p>
+
+  <section class="band"><span class="no">05</span><h2>两个问题 / 电子喉与声音克隆</h2></section>
   <div class="two">
     <div class="qcard">
       <h3>电子喉</h3>
@@ -275,9 +323,9 @@
     </div>
   </div>
 
-  <section class="band"><span class="no">05</span><h2>笔记 / 我做到哪，卡在哪</h2></section>
+  <section class="band"><span class="no">06</span><h2>笔记 / 我做到哪，卡在哪</h2></section>
   <div class="notes">
-    <div class="note"><div class="n">01</div><div><h4>我做了什么</h4><p>一个纯前端的朗读器：分句、逐句播报、当前句高亮、暂停/继续/停止、音色选择、语速和音调调节，以及字数与时长估算。结合课本第 28 章，把源-滤波模型、四条路线和简史也写进了页面。</p></div></div>
+    <div class="note"><div class="n">01</div><div><h4>我做了什么</h4><p>一个纯前端的朗读器：分句、逐句播报、当前句高亮、暂停/继续/停止、音色选择、语速和音调调节，以及字数与时长估算；还加了断句实验室和五种读法预设。结合课本第 28 章，把源-滤波模型、四条路线和简史也写进了页面。</p></div></div>
     <div class="note"><div class="n">02</div><div><h4>我理解了什么</h4><p>TTS 的难点不在“发音”，在“韵律”：停连、重音、语调。浏览器 API 把声学模型和声码器藏起来了，我能控制的只有表面参数，所以“像不像人”很大程度取决于系统语音本身。</p></div></div>
     <div class="note"><div class="n">03</div><div><h4>我还没搞懂</h4><p>神经 TTS 具体怎么训练、声码器怎么把频谱还原成波形，我现在只能说出概念。下一步想用开源的 VITS 或 Piper 跑一个中文模型，看看同一句话在不同模型下的韵律差别。</p></div></div>
     <div class="note"><div class="n">04</div><div><h4>这个工具的局限</h4><p>音色受系统限制；不能导出音频；长文本必须分句；SSML 在浏览器里支持有限，重音和情感基本控制不了。它是一个能用的朗读器，不是一个能定制的 TTS 引擎。</p></div></div>
@@ -487,16 +535,46 @@
   rateEl.addEventListener("input", function(){
     rateVal.textContent = parseFloat(rateEl.value).toFixed(1) + "×";
     stats();
+    clearPresets();
   });
   pitchEl.addEventListener("input", function(){
     pitchVal.textContent = parseFloat(pitchEl.value).toFixed(1);
+    clearPresets();
   });
   textEl.addEventListener("input", renderScript);
+
+  var PRESETS = {
+    news: {rate: 1.1, pitch: 1.0, label: "新闻"},
+    story: {rate: 0.85, pitch: 1.05, label: "故事"},
+    robot: {rate: 1.25, pitch: 0.65, label: "机器人"},
+    slow: {rate: 0.7, pitch: 1.0, label: "慢速"},
+    question: {rate: 0.95, pitch: 1.3, label: "疑问"}
+  };
+  var presetBtns = document.querySelectorAll(".presets button");
+  function clearPresets(){
+    for(var i=0;i<presetBtns.length;i++){ presetBtns[i].classList.remove("on"); }
+  }
+  Array.prototype.forEach.call(presetBtns, function(btn){
+    btn.addEventListener("click", function(){
+      var p = PRESETS[btn.getAttribute("data-preset")];
+      if(!p) return;
+      if(playing || paused){ stopAll(); }
+      rateEl.value = p.rate;
+      pitchEl.value = p.pitch;
+      rateVal.textContent = p.rate.toFixed(1) + "×";
+      pitchVal.textContent = p.pitch.toFixed(1);
+      stats();
+      clearPresets();
+      btn.classList.add("on");
+      statusEl.textContent = "读法：" + p.label + "（点朗读试听）";
+    });
+  });
 
   var SAMPLES = {
     prose: "九月的苏州还热，风从操场那边吹过来，带着草和塑胶跑道的气味。他站在教学楼门口，手里攥着一张刚打印出来的课表，忽然觉得四年很长，又很短。",
     news: "据校图书馆通知，12 月 20 日起，三楼自习区将延长开放至晚上十一点。请同学们离开时带走个人物品，并保持桌面整洁。",
-    notice: "各位同学：本周五下午两点，在 Future 楼 301 召开班会，请提前十分钟到场。不能参加的同学，请提前向班长请假。"
+    notice: "各位同学：本周五下午两点，在 Future 楼 301 召开班会，请提前十分钟到场。不能参加的同学，请提前向班长请假。",
+    tongue: "黑化肥发灰，灰化肥发黑。黑化肥发灰会挥发，灰化肥挥发会发黑。"
   };
   Array.prototype.forEach.call(document.querySelectorAll(".samples button"), function(btn){
     btn.addEventListener("click", function(){
@@ -508,6 +586,38 @@
       }
       stopAll();
       renderScript();
+    });
+  });
+
+  var sayBtns = document.querySelectorAll(".say");
+  Array.prototype.forEach.call(sayBtns, function(btn){
+    btn.addEventListener("click", function(){
+      if(!synth){ statusEl.textContent = "这个浏览器不支持语音合成"; return; }
+      var text = btn.getAttribute("data-say");
+      if(playing || paused){ stopAll(); }
+      if(synth.speaking || synth.pending){ synth.cancel(); }
+      for(var i=0;i<sayBtns.length;i++){ sayBtns[i].classList.toggle("on", sayBtns[i] === btn); }
+      statusEl.textContent = "正在读：" + text;
+      setTimeout(function(){
+        var u = new SpeechSynthesisUtterance(text);
+        var all = synth.getVoices();
+        if(/^[A-Za-z]/.test(text)){
+          var ev = all.filter(function(v){ return /^en/i.test(v.lang); })[0];
+          if(ev) u.voice = ev;
+        } else if(voices[+voiceEl.value]){
+          u.voice = voices[+voiceEl.value];
+        }
+        u.rate = parseFloat(rateEl.value) || 1;
+        u.pitch = parseFloat(pitchEl.value) || 1;
+        u.onend = function(){ statusEl.textContent = "读完了"; };
+        u.onerror = function(e){
+          if(e.error !== "interrupted" && e.error !== "canceled"){
+            statusEl.textContent = "出错：" + e.error;
+          }
+        };
+        synth.resume();
+        synth.speak(u);
+      }, 120);
     });
   });
 
